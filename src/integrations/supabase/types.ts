@@ -14,16 +14,136 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      found_items: {
+        Row: {
+          category: string
+          created_at: string
+          description: string
+          found_date: string
+          id: string
+          location_found: string
+          name: string
+          photo_key: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          created_at?: string
+          description?: string
+          found_date: string
+          id?: string
+          location_found: string
+          name: string
+          photo_key: string
+          status?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string
+          found_date?: string
+          id?: string
+          location_found?: string
+          name?: string
+          photo_key?: string
+          status?: string
+        }
+        Relationships: []
+      }
+      lost_reports: {
+        Row: {
+          category: string
+          contact_details: string
+          created_at: string
+          description: string
+          id: string
+          item_name: string
+          location_lost: string
+          lost_date: string
+          photo_path: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          contact_details: string
+          created_at?: string
+          description?: string
+          id?: string
+          item_name: string
+          location_lost: string
+          lost_date: string
+          photo_path?: string | null
+          status?: string
+        }
+        Update: {
+          category?: string
+          contact_details?: string
+          created_at?: string
+          description?: string
+          id?: string
+          item_name?: string
+          location_lost?: string
+          lost_date?: string
+          photo_path?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
+      staff_email_allowlist: {
+        Row: {
+          created_at: string
+          email: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          email: string
+        }
+        Update: {
+          created_at?: string
+          email?: string
+        }
+        Relationships: []
+      }
+      user_roles: {
+        Row: {
+          created_at: string
+          id: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          role: Database["public"]["Enums"]["app_role"]
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          role?: Database["public"]["Enums"]["app_role"]
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      has_role: {
+        Args: {
+          _role: Database["public"]["Enums"]["app_role"]
+          _user_id: string
+        }
+        Returns: boolean
+      }
     }
     Enums: {
-      [_ in never]: never
+      app_role: "staff"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -150,6 +270,8 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {},
+    Enums: {
+      app_role: ["staff"],
+    },
   },
 } as const
