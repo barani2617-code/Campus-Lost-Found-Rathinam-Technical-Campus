@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## App data boundaries
+
+- Keep public found listings separate from private lost reports and reporter contact details, so anonymous browsing cannot expose personal information.
+- Use Cloud Auth and a dedicated staff-role table for staff-only actions; visitors must never be able to grant themselves staff access.
